@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budget · Charvak &amp; Amirsoy</title><link rel="stylesheet" href="trips.css">
+<body class="routePage"><main>
+<nav><a href="./#compare">← Planner</a></nav>
+<header><small>29 – 30 DEC 2026 &nbsp; / &nbsp; Budget</small><h1></h1>
+<button onclick="draw(6)">6 adults</button><button onclick="draw(8)">8 adults</button>
+<h2 id="price"></h2><div id="split"></div></header>
+<p>Estimates include meals listed, local transfers and the return van. Confirm driver quotes, holiday rates and openings. Breakfast is assumed included.</p>
+<label>Rooms, group total in UZS <input id="room" type="number" min="0" placeholder="Excluded" oninput="draw(count)"></label>
+<button onclick="window.print()">Print / PDF</button>
+<div class="agenda"></div>
+<div id="other"></div>
+</main><script src="trips.js"></script><script>
+const plan=plans.find(p=>p[0]==='budget')
+let count
+function draw(n){
+ count=n
+ const a=new URL(location.href);a.searchParams.set('n',n);history.replaceState(null,'',a)
+ document.querySelector('nav').innerHTML='<a href="./#compare">← Planner</a>'+plans.map(p=>'<a '+(p===plan?'aria-current="page"':'')+' href="'+p[0]+'.html?n='+n+'">'+p[1]+'</a>').join('')
+ document.querySelector('header').style.backgroundImage='linear-gradient(95deg,#062e34f5,#062e3488),url(assets/photos/'+plan[3]+'.jpg)'
+ document.querySelector('h1').textContent=plan[2]
+ document.querySelectorAll('header button').forEach((b,i)=>b.classList.toggle('active',n===6+i*2))
+ const rooms=Math.max(0,Number(document.querySelector('#room').value)||0)/1000
+ const sum=total(plan,n)+rooms/n
+ document.querySelector('#price').textContent='~'+money(sum)+' each · $'+Math.round(sum/12.85)
+ document.querySelector('#split').textContent=money(sum*n)+' for '+n+' adults · rooms '+(rooms?'included':'excluded')
+ const rows=itinerary(plan)
+ document.querySelector('.agenda').innerHTML=[rows.slice(0,4),rows.slice(4)].map((day,i)=>'<section><h2>'+['Tue 29 · Charvak','Wed 30 · Amirsoy'][i]+'</h2><p>~'+money(day.reduce((s,r)=>s+r[3]+r[4]/n,0))+' each before rooms</p>'+day.map(([t,h,d,x,y,...links])=>'<article><time>'+t+'</time><h3>'+h+'</h3><strong>'+([x?money(x)+' each':'',y?money(y)+' shared':''].filter(Boolean).join(' + ')||'No additional cost')+'</strong><p>'+d+'</p>'+buttons(links)+'</article>').join('')+'</section>').join('')
+}
+document.querySelector('#other').innerHTML=nearby()
+draw(new URL(location.href).searchParams.get('n')==='8'?8:6)
+</script></body></html>

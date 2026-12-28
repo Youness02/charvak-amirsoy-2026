@@ -1,0 +1,18 @@
+.trips,.near>div,.agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tripTile{display:flex;flex-direction:column;justify-content:end;gap:6px;color:white!important;text-decoration:none;background-size:cover;background-position:center;min-height:145px;border-radius:15px;padding:19px;font:14px/1.4 system-ui}
+.tripTile b{font: bold 25px Georgia}.tripTile strong{color:#ffe29b}.tripTile:hover{outline:3px solid #dfa949}
+.near{margin:14px 0;color:#143738;font:15px/1.5 system-ui}.near summary{cursor:pointer;font-weight:700;padding:15px;background:#e3efeb;border-radius:12px}
+.near article{background:white;padding:16px;border-radius:12px}.near p{margin:8px 0}
+.pin,.routePage nav a,.routePage button{display:inline-block;border:none;background:#ffedbd;color:#493605;padding:10px 12px;border-radius:9px;text-decoration:none;font:bold 14px system-ui;margin:3px 4px 3px 0;cursor:pointer}
+.routePage{background:#f4f5ef;color:#143738;margin:0;font:16px/1.5 system-ui}
+.routePage *{box-sizing:border-box}.routePage main{max-width:1110px;margin:auto;padding:16px}
+.routePage nav a,.routePage button{background:white;color:#143738}
+.routePage nav a[aria-current],.routePage button.active{background:#114b47;color:white}
+.routePage header{background-size:cover;background-position:center;color:white;padding:clamp(18px,4vw,44px);border-radius:18px;margin:14px 0}
+.routePage h1{font:clamp(32px,5vw,55px)/1.08 Georgia;margin:12px 0}.routePage h2{font: bold 26px Georgia}
+.routePage small{font-weight:700;letter-spacing:1px}.routePage p{margin:6px 0 12px}.agenda{grid-template-columns:1fr 1fr;gap:20px}
+.agenda section{background:white;border-radius:16px;padding:0 20px}.agenda article{border-top:1px solid #dae5e2;padding:18px 0}
+.agenda time,.agenda strong{color:#09685e;font-size:14px}.agenda h3{margin:3px 0;font-size:19px}.agenda strong{display:block;margin-bottom:6px}
+.routePage input{font:inherit;padding:7px;width:155px;border:1px solid #a8c1bc;border-radius:8px}.routePage label{display:inline-block;margin:5px 12px 5px 0}
+@media(max-width:730px){.trips,.near>div,.agenda{grid-template-columns:1fr}.tripTile{min-height:0;padding:13px 16px;gap:2px}.tripTile b{font-size:21px}.routePage main{padding:10px}.routePage nav a{padding:10px 8px;font-size:13px}}
+@media print{.routePage nav,.routePage button,.near,.pin{display:none}.routePage header{color:black;background:none!important}.agenda article{break-inside:avoid}.routePage{font-size:12px}}

@@ -356,7 +356,7 @@
     table.dir-tbl td { border: none; padding: 3px 0; }
   }
 </style>
-</head>
+<link rel="stylesheet" href="trips.css"><script src="trips.js"></script></head>
 <body>
 
 <header class="topbar">
@@ -375,12 +375,12 @@
         <button id="btn-g6" class="active" onclick="setGroup(6)">6 adults</button>
         <button id="btn-g8" onclick="setGroup(8)">8 adults</button>
       </div>
-      <div class="live-pill">Est: <strong id="top-total">$0</strong>/pp</div>
+      <div class="live-pill">Custom: <strong id="top-total">$0</strong>/pp</div>
     </div>
   </div>
   <div class="jump-strip">
     <div class="jump-inner">
-      <a class="jump-chip" href="#map-sec">Route map</a>
+      <a class="jump-chip" href="#compare">3 trips</a><a class="jump-chip" href="#map-sec">Map</a>
       <a class="jump-chip" href="#quick">Overview</a>
       <a class="jump-chip" href="#stage2">Lunch</a>
       <a class="jump-chip" href="#stage3">Sunset</a>
@@ -395,7 +395,9 @@
   </div>
 </header>
 
-<main id="top"><section id="quick">
+<main id="top"><section id="compare" style="scroll-margin-top:160px"><h2 style="margin-bottom:6px">Choose your two-day trip</h2>
+<p style="margin:0 0 12px">Separate itineraries with local transfers included. Rooms extra. Your custom plan stays below.</p>
+<div class="trips"></div><div id="nearby"></div></section><section id="quick">
 <div class="ridge"><small>29 – 30 DECEMBER 2026 &nbsp; / &nbsp; UZBEKISTAN</small>
 <h2>Charvak &amp; Amirsoy</h2>
 <div id="amount"></div></div>
@@ -460,7 +462,7 @@
 
     <div class="panel">
       <div class="panel-head">
-        <h2>Live trip calculator</h2>
+        <h2>Custom trip calculator</h2>
         <span class="sub-meta">1 USD ≈ 12,850 UZS</span>
       </div>
       <div class="summary-body">
@@ -655,7 +657,9 @@ const CHECK_ITEMS = [
 
 const shortNames=['Pickups → Panoramic','Rock art, Bochka & lake views','Rock art & somsa','Hotel lunch','Chinorkent gondola & grill','Lake walk & dinner','Chimgan rides','Hotel pool & sauna','Red Rock spa','Charos or Layner','Upper lot • bags in van','Express & lockers','Tubing, rink & lunch','Village walk & Chimgan','Summit restaurant','Ski or snowboard','Prima & base lunch','Dry gear → Tashkent'];
 const opts=DATA.stages.flatMap(s=>s.options);
+document.querySelector('#nearby').innerHTML=nearby()
 function quickView(total){
+ document.querySelector('.trips').innerHTML=compare(groupSize)
  try{localStorage.setItem('cv26',JSON.stringify({selected,groupSize}))}catch{}
  document.querySelector('#amount').textContent=groupSize+' adults · ~'+fmtUZS(total)+' each · rooms extra';
  const map=(label,points)=>'<a target="_blank" rel="noopener" href="https://yandex.com/maps/?'+(points.includes('~')?'rtt=auto&rtext='+points:'pt='+points.split(',').reverse().join(',')+'&z=16')+'">'+label+' ↗</a>';
