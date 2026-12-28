@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Charvak &amp; Amirsoy · 29–30 Dec 2026 Interactive Field Planner</title>
+<meta name="description" content="Interactive 2-day Charvak, Chinorkent &amp; Amirsoy planner for 6–8 adults: Yandex Maps pins, live split budget, Day 2 bag plan, photos &amp; PDF.">
+<meta property="og:title" content="Charvak &amp; Amirsoy · 29–30 Dec 2026 Field Planner">
+<meta property="og:description" content="Every stage, Yandex Maps route, price split for 6–8 adults, free/cheap swaps, real photos &amp; printable PDF.">
+<meta property="og:image" content="assets/photos/wiki_charvak_winter.jpg">
+<style>
+  @font-face { font-family: 'InterTight'; src: url('assets/fonts/InterTight-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+  :root {
+    --bg: #F4F6F8;
+    --surface: #FFFFFF;
+    --surface-2: #EAEFF4;
+    --ink: #111821;
+    --muted: #4B5B6D;
+    --line: #D5DEE7;
+    --accent: #1B4D7E;
+    --accent-soft: #E8F0F8;
+    --spruce: #1E6B52;
+    --spruce-soft: #E6F3EE;
+    --ochre: #B45309;
+    --ochre-soft: #FDF3E7;
+    --text-h: 1.25rem;
+    --text-body: 0.95rem;
+    --text-sm: 0.8125rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  /* Sticky Top Bar */
+  header.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto; padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand {
+    font-family: 'InterTight', sans-serif; font-size: 1.3rem; letter-spacing: -0.025em;
+    color: var(--ink); text-decoration: none; display: flex; align-items: baseline; gap: 8px;
+  }
+  .brand span { font-family: 'Inter', sans-serif; font-size: var(--text-sm); font-weight: 500; color: var(--muted); }
+  nav.nav-links { display: flex; align-items: center; gap: 16px; }
+  nav.nav-links a { text-decoration: none; color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+  nav.nav-links a:hover { color: var(--accent); }
+
+  .controls-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seg {
+    display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 9px;
+    border: 1px solid var(--line);
+  }
+  .seg button {
+    border: none; background: transparent; color: var(--muted); cursor: pointer;
+    font-family: inherit; font-size: var(--text-sm); font-weight: 600;
+    min-height: 36px; padding: 6px 13px; border-radius: 7px; transition: all 0.15s;
+  }
+  .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(17,24,33,0.12); }
+
+  .live-pill {
+    background: var(--ink); color: #FFFFFF; border-radius: 9px; padding: 7px 13px;
+    font-size: var(--text-sm); font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 42px;
+  }
+  .live-pill strong { color: #FCD34D; }
+
+  /* Horizontal Quick-Jump Strip (Especially awesome on phones!) */
+  .jump-strip {
+    background: var(--surface); border-bottom: 1px solid var(--line);
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .jump-strip::-webkit-scrollbar { display: none; }
+  .jump-inner {
+    max-width: 1240px; margin: 0 auto; padding: 8px 16px;
+    display: flex; align-items: center; gap: 8px; width: max-content; min-width: 100%;
+  }
+  .jump-chip {
+    text-decoration: none; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; font-size: var(--text-sm); font-weight: 600; white-space: nowrap;
+    min-height: 36px; display: inline-flex; align-items: center;
+  }
+  .jump-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .jump-chip.pdf-chip { background: var(--spruce-soft); border-color: #A7D7C5; color: var(--spruce); }
+
+  /* Main Container */
+  main { max-width: 1240px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 32px; }
+
+  .top-workspace { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 20px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .panel-head {
+    padding: 15px 18px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .panel-head h1 {
+    font-family: 'InterTight', sans-serif; font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+    letter-spacing: -0.025em; line-height: 1.1; color: var(--ink);
+  }
+  .panel-head h2 { font-family: 'InterTight', sans-serif; font-size: var(--text-h); letter-spacing: -0.02em; color: var(--ink); }
+  .sub-meta { font-size: var(--text-sm); color: var(--muted); }
+
+  /* Interactive Map + Thumb-Friendly Pin Bar */
+  .map-stage { position: relative; background: #EDF2F7; }
+  #route-svg { width: 100%; height: auto; display: block; }
+  .pin-g { cursor: pointer; }
+  .pin-bar {
+    display: flex; gap: 7px; overflow-x: auto; padding: 10px 14px;
+    background: var(--surface); border-top: 1px solid var(--line);
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .pin-bar::-webkit-scrollbar { display: none; }
+  .pin-chip {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 999px; padding: 8px 14px; font-family: inherit;
+    font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer;
+    min-height: 38px;
+  }
+  .pin-chip.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+  .pin-detail {
+    padding: 16px 18px; border-top: 1px solid var(--line); background: var(--surface);
+    display: grid; grid-template-columns: 156px 1fr; gap: 16px; align-items: center;
+  }
+  .pin-detail img { width: 156px; height: 112px; object-fit: cover; border-radius: 10px; display: block; cursor: zoom-in; }
+  .pin-title-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .pin-title-row h3 { font-family: 'InterTight', sans-serif; font-size: var(--text-h); }
+  .tag-sm {
+    font-size: var(--text-sm); font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .tag-sm.spruce { background: var(--spruce-soft); color: var(--spruce); }
+  .tag-sm.ochre { background: var(--ochre-soft); color: var(--ochre); }
+
+  /* Live Calculator */
+  .summary-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .preset-btn {
+    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 9px; padding: 10px; text-align: left; cursor: pointer;
+    font-family: inherit; min-height: 54px; transition: all 0.15s;
+  }
+  .preset-btn:hover, .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+  .preset-btn b { display: block; font-size: var(--text-sm); color: var(--ink); }
+  .preset-btn span { display: block; font-size: var(--text-sm); color: var(--muted); }
+
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .kpi .k-lbl { font-size: var(--text-sm); color: var(--muted); }
+  .kpi .k-val { font-family: 'InterTight', sans-serif; font-size: 1.55rem; color: var(--ink); line-height: 1.15; margin-top: 2px; }
+  .kpi .k-sub { font-size: var(--text-sm); color: var(--muted); margin-top: 2px; }
+
+  .picks-list { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .pick-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: var(--text-sm); }
+  .pick-item span { color: var(--muted); }
+  .pick-item strong { color: var(--ink); white-space: nowrap; }
+
+  /* Action Links (44px thumb-friendly touch targets!) */
+  .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    text-decoration: none; font-size: var(--text-sm); font-weight: 600;
+    min-height: 40px; padding: 8px 13px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); transition: all 0.15s;
+  }
+  .btn-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .btn-link.yandex { background: #FFF8E1; border-color: #F2C94C; color: #5C4300; }
+  .btn-link.route { background: var(--accent-soft); border-color: #B4CFE9; color: var(--accent); }
+  .btn-link.call { background: var(--spruce-soft); border-color: #A7D7C5; color: var(--spruce); }
+  .btn-link.web { background: var(--bg); color: var(--ink); }
+
+  /* Stages */
+  .day-header {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink); padding-bottom: 10px; scroll-margin-top: 124px;
+  }
+  .day-header h2 { font-family: 'InterTight', sans-serif; font-size: clamp(1.35rem, 2.5vw, 1.75rem); letter-spacing: -0.025em; }
+  .stage-block { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 124px; }
+  .stage-bar {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 15px 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+  }
+  .stage-bar h3 { font-family: 'InterTight', sans-serif; font-size: var(--text-h); margin: 6px 0 4px; }
+  .stage-intro { color: var(--muted); max-width: 66ch; }
+  .stage-meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .opt-card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .opt-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(27,77,126,0.14); }
+  .opt-photo-wrap { position: relative; height: 196px; background: #111821; overflow: hidden; cursor: zoom-in; }
+  .opt-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .opt-photo-top {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .photo-badge {
+    background: rgba(17,24,33,0.88); color: #FFFFFF;
+    font-size: var(--text-sm); font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  }
+  .photo-badge.rec { background: var(--accent); }
+  .photo-badge.cheap { background: var(--spruce); }
+  .opt-body { padding: 15px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .opt-title-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .opt-title-line h4 { font-family: 'InterTight', sans-serif; font-size: 1.08rem; line-height: 1.25; }
+  .select-btn {
+    flex-shrink: 0; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+    font-family: inherit; font-size: var(--text-sm); font-weight: 600;
+    min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  }
+  .opt-card.selected .select-btn { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+  .price-strip {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    padding: 8px 12px; background: var(--bg); border-radius: 8px; border: 1px solid var(--line); font-size: var(--text-sm);
+  }
+  .price-strip strong { color: var(--ink); font-size: 0.95rem; white-space: nowrap; }
+  .price-strip span { color: var(--muted); }
+
+  .swap-callout {
+    background: var(--spruce-soft); border-left: 3px solid var(--spruce);
+    padding: 9px 12px; border-radius: 0 7px 7px 0; font-size: var(--text-sm); color: #124031;
+  }
+
+  /* Swipeable Real Photo Gallery */
+  #gallery-sec { scroll-margin-top: 124px; }
+  .gal-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .gal-btn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 999px; padding: 6px 13px; font-family: inherit;
+    font-size: var(--text-sm); font-weight: 600; cursor: pointer; min-height: 36px;
+  }
+  .gal-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+  .gal-grid {
+    padding: 16px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+  }
+  .gal-item {
+    position: relative; border-radius: 10px; overflow: hidden; height: 156px;
+    background: #111821; cursor: zoom-in; border: 1px solid var(--line);
+  }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gal-cap {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(17,24,33,0.88));
+    color: #FFFFFF; padding: 20px 10px 8px; font-size: var(--text-sm); font-weight: 500;
+  }
+
+  /* Tools & Checklist */
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; scroll-margin-top: 124px; }
+  .msg-box {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+    font-size: var(--text-sm); white-space: pre-wrap; color: var(--ink); line-height: 1.48;
+  }
+  .copy-btn {
+    margin-top: 10px; border: none; background: var(--accent); color: #FFFFFF;
+    font-family: inherit; font-size: var(--text-sm); font-weight: 600;
+    min-height: 44px; padding: 10px 16px; border-radius: 8px; cursor: pointer; width: 100%;
+  }
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li label {
+    display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+    padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+    min-height: 48px;
+  }
+  .checklist li input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--spruce); flex-shrink: 0; }
+  .checklist li.done label { background: var(--spruce-soft); border-color: #A7D7C5; text-decoration: line-through; color: var(--muted); }
+
+  .wx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .wx-card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .wx-warn {
+    background: var(--ochre-soft); border: 1px solid #E5B47A; border-left: 4px solid var(--ochre);
+    border-radius: 8px; padding: 12px 14px; color: #5C2B04; font-size: var(--text-sm);
+  }
+
+  /* Directory */
+  #directory { scroll-margin-top: 124px; }
+  table.dir-tbl { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  table.dir-tbl th { text-align: left; padding: 10px 14px; border-bottom: 2px solid var(--ink); color: var(--muted); }
+  table.dir-tbl td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+
+  /* Sticky Bottom Dock */
+  .bottom-dock {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: var(--ink); color: #FFFFFF; border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .dock-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .dock-stats { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; }
+  .dock-stat span { color: #9FB0C3; font-size: var(--text-sm); margin-right: 6px; }
+  .dock-stat strong { color: #FFFFFF; font-size: 1rem; }
+  .dock-stat strong.gold { color: #FCD34D; }
+  .dock-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .dock-actions .btn-link { min-height: 38px; padding: 6px 11px; }
+
+  /* Interactive Lightbox with Prev / Next / Caption */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(17,24,33,0.95);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; gap: 14px;
+  }
+  #lightbox.open { display: flex; }
+  #lb-img { max-width: 94vw; max-height: 76vh; border-radius: 10px; object-fit: contain; }
+  #lb-cap { color: #F4F6F8; font-size: var(--text-body); text-align: center; max-width: 680px; }
+  .lb-bar { display: flex; gap: 12px; }
+  .lb-btn {
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #FFFFFF;
+    font-family: inherit; font-size: var(--text-sm); font-weight: 600;
+    min-height: 44px; padding: 8px 18px; border-radius: 8px; cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .top-workspace, .tools-grid { grid-template-columns: 1fr; }
+    .wx-grid { grid-template-columns: 1fr; }
+    nav.nav-links { display: none; }
+    .pin-detail { grid-template-columns: 1fr; }
+    .pin-detail img { width: 100%; height: 190px; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 8px 12px; gap: 8px; }
+    .brand { font-size: 1.15rem; }
+    main { padding: 14px 12px; gap: 24px; }
+    .opt-grid { grid-template-columns: 1fr; }
+    .gal-grid { grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+    .gal-item { height: 130px; }
+    .dock-stat:first-child, .dock-stat:last-child, .dock-stat span { display: none; }
+    .dock-stat strong { font-size: 0.92rem; }
+    .dock-actions .btn-link { padding: 6px 9px; font-size: 0.78rem; }
+    table.dir-tbl thead { display: none; }
+    table.dir-tbl, table.dir-tbl tbody, table.dir-tbl tr, table.dir-tbl td { display: block; width: 100%; }
+    table.dir-tbl tr { border-bottom: 2px solid var(--line); padding: 10px 14px; }
+    table.dir-tbl td { border: none; padding: 3px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">Charvak &amp; Amirsoy <span>29–30 Dec</span></a>
+    <nav class="nav-links">
+      <a href="#map-sec">Map</a>
+      <a href="#day1">Day 1</a>
+      <a href="#day2">Day 2</a>
+      <a href="#gallery-sec">Photos (20)</a>
+      <a href="#tools">Messages</a>
+      <a href="#directory">Directory</a>
+    </nav>
+    <div class="controls-bar">
+      <div class="seg" role="group" aria-label="Group size">
+        <button id="btn-g6" class="active" onclick="setGroup(6)">6 adults</button>
+        <button id="btn-g8" onclick="setGroup(8)">8 adults</button>
+      </div>
+      <div class="live-pill">Est: <strong id="top-total">$0</strong>/pp</div>
+    </div>
+  </div>
+  <div class="jump-strip">
+    <div class="jump-inner">
+      <a class="jump-chip" href="#map-sec">Route map</a>
+      <a class="jump-chip" href="#stage1">S1 Depart</a>
+      <a class="jump-chip" href="#stage2">S2 Early gap</a>
+      <a class="jump-chip" href="#stage3">S3 Sunset</a>
+      <a class="jump-chip" href="#stage4">S4 Night</a>
+      <a class="jump-chip" href="#stage5">S5 Bags</a>
+      <a class="jump-chip" href="#stage6">S6 Amirsoy</a>
+      <a class="jump-chip" href="#stage7">S7 Exit</a>
+      <a class="jump-chip" href="#gallery-sec">Photos</a>
+      <a class="jump-chip" href="#tools">Telegram &amp; checklist</a>
+      <a class="jump-chip pdf-chip" href="assets/Charvak-Amirsoy-Editorial-Guide.pdf" target="_blank" rel="noopener">Printable 3-Page PDF ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- TOP WORKSPACE -->
+  <section id="map-sec" class="top-workspace">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h1>Interactive route &amp; distance atlas</h1>
+          <div class="sub-meta">Tap any place pill or map pin for real photos, GPS, Yandex Maps routes &amp; phone calls.</div>
+        </div>
+        <a class="btn-link yandex" target="_blank" rel="noopener" href="https://yandex.com/maps/?rtext=41.337317,69.180006~41.3200,69.2619~41.645498,69.944780~41.48671,69.94234&rtt=auto">Full route in Yandex Maps ↗</a>
+      </div>
+      <div class="map-stage">
+        <svg id="route-svg" viewBox="0 0 760 490" role="img" aria-label="Interactive Charvak and Amirsoy map">
+          <rect width="760" height="490" fill="#EBF1F6"/>
+          <path d="M445,155 C485,118 575,90 665,120 C705,134 730,175 710,218 C678,248 595,250 518,224 C480,212 456,204 445,186 Z" fill="#B8D8EE" stroke="#7FB1D3" stroke-width="2"/>
+          <text x="585" y="182" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2A587D" text-anchor="middle">Charvak Reservoir</text>
+          <circle cx="360" cy="185" r="142" fill="#1B4D7E" fill-opacity="0.05" stroke="#1B4D7E" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="230" y="72" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1B4D7E">Day 1 Local Ring (5–10 min from hotel)</text>
+          <path d="M55,440 Q180,315 248,232 T360,132" fill="none" stroke="#9AAAB9" stroke-width="4" stroke-dasharray="8 6"/>
+          <text x="82" y="422" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4B5B6D">From Tashkent (~70 km, 2–2.5h)</text>
+          <path d="M360,132 L325,210 L248,232 M325,210 L456,195 L470,300" fill="none" stroke="#1B4D7E" stroke-width="2.5"/>
+          <path d="M360,132 Q415,285 388,428 Q480,400 565,335" fill="none" stroke="#B45309" stroke-width="3"/>
+          <text x="396" y="388" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#B45309">Day 2: 35m Amirsoy (+15m Chimgan)</text>
+          <g id="map-pins-layer"></g>
+        </svg>
+        <div id="pin-bar" class="pin-bar" aria-label="Quick select map location"></div>
+        <div id="pin-detail" class="pin-detail"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Live trip calculator</h2>
+        <span class="sub-meta">1 USD ≈ 12,850 UZS</span>
+      </div>
+      <div class="summary-body">
+        <div>
+          <div class="sub-meta" style="margin-bottom:8px;font-weight:600;color:var(--ink);">Quick presets (auto-selects all stages)</div>
+          <div class="preset-row">
+            <button class="preset-btn" id="pre-budget" onclick="applyPreset('budget')"><b>Shoestring</b><span>Free swaps</span></button>
+            <button class="preset-btn active" id="pre-rec" onclick="applyPreset('rec')"><b>Recommended</b><span>Low mileage</span></button>
+            <button class="preset-btn" id="pre-ski" onclick="applyPreset('ski')"><b>Full Ski</b><span>Slopes + food</span></button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-lbl">Per person (<span id="kpi-g">6</span> adults)</div>
+            <div class="k-val" id="kpi-usd">$0</div>
+            <div class="k-sub" id="kpi-uzs">0 UZS · excl. rooms</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Day 1 local driving</div>
+            <div class="k-val" id="kpi-drive">0 min</div>
+            <div class="k-sub" id="kpi-group-tot">Group total: $0</div>
+          </div>
+        </div>
+        <div class="picks-list" id="picks-list"></div>
+        <div class="link-row" style="margin-top:4px;">
+          <a class="btn-link call" style="flex:1;" href="assets/Charvak-Amirsoy-Editorial-Guide.pdf" target="_blank" rel="noopener">Open 3-Page Printable PDF ↗</a>
+          <a class="btn-link route" style="flex:1;" href="#tools">Copy group plan</a>
+        </div>
+        <div class="sub-meta" style="border-top:1px solid var(--line);padding-top:10px;">
+          Unconfirmed items (Panoramic room rate, Day 2 minivan quote, 2026/27 lockers, holiday rates) are marked <b>*</b> using 28 Dec 2026 reference figures.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 1 -->
+  <section id="day1" style="display:flex;flex-direction:column;gap:22px;">
+    <div class="day-header">
+      <h2>Day 1 · Tuesday 29 December — Valley, lake &amp; night lights</h2>
+      <span class="sub-meta">Chorvoq +1°C / -9°C · Sunny · Sunset ~17:00</span>
+    </div>
+    <div id="day1-stages" style="display:flex;flex-direction:column;gap:22px;"></div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section id="day2" style="display:flex;flex-direction:column;gap:22px;">
+    <div class="day-header">
+      <h2>Day 2 · Wednesday 30 December — Amirsoy bag plan &amp; mountain day</h2>
+      <span class="sub-meta">Amirsoy -1°C / -8°C (-6°C at 10:00) · Cloudy · Ski lifts close 16:00</span>
+    </div>
+    <div id="day2-stages" style="display:flex;flex-direction:column;gap:22px;"></div>
+  </section>
+
+  <!-- REAL PHOTO GALLERY (ALL 20 VERIFIED PHOTOS) -->
+  <section id="gallery-sec" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Real destination photo gallery (20 photos)</h2>
+        <div class="sub-meta">Tap any photo to zoom full-screen and swipe through stops.</div>
+      </div>
+      <div class="gal-filters" id="gal-filters"></div>
+    </div>
+    <div class="gal-grid" id="gal-grid"></div>
+  </section>
+
+  <!-- TOOLS: TELEGRAM MESSAGES & CHECKLIST -->
+  <section id="tools" class="tools-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Ready-to-send Telegram messages</h2>
+        <span class="sub-meta">One tap to copy</span>
+      </div>
+      <div class="summary-body">
+        <div>
+          <div class="sub-meta" style="font-weight:600;color:var(--ink);margin-bottom:6px;">1. Message to Yusuf (Russian — Tuzel pin + Day 2 Amirsoy quote)</div>
+          <div id="msg-yusuf" class="msg-box">Юсуф, добрый вечер! Отправляю точную точку на Тузеле: [ВСТАВЬТЕ ГЕОЛОКАЦИЮ ТУЗЕЛЯ].
+Завтра (29 декабря) в 9:00 будем готовы на Джарарык 15, потом Вебстер (Навои 13) и Тузель. 80$ наличными по прибытии в Panoramic, как договорились.
+
+Подскажите, пожалуйста: сможете ли вы также отвезти нас 30 декабря в 08:30 из Panoramic прямо на верхнюю парковку Amirsoy (зимняя резина обязательна), подождать там до 15:30 с нашими 4 маленькими сумками в багажнике и отвезти обратно в Ташкент? Сколько будет стоить весь день?</div>
+          <button class="copy-btn" onclick="copyText('msg-yusuf', this)">Copy Russian message for Yusuf</button>
+        </div>
+        <div>
+          <div class="sub-meta" style="font-weight:600;color:var(--ink);margin-bottom:6px;">2. Group summary (updates live with your selected options &amp; split!)</div>
+          <div id="msg-group" class="msg-box"></div>
+          <button class="copy-btn" onclick="copyText('msg-group', this)">Copy live group plan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Interactive trip checklist &amp; weather</h2>
+        <span class="sub-meta" id="chk-count">0 / 8 done</span>
+      </div>
+      <div class="summary-body">
+        <ul class="checklist" id="checklist"></ul>
+        <div class="wx-grid">
+          <div class="wx-card">
+            <div class="sub-meta" style="font-weight:600;color:var(--accent);">Tashkent</div>
+            <div><b>Tue:</b> +6° / -5°C</div>
+            <div><b>Wed:</b> +6° / -4°C</div>
+          </div>
+          <div class="wx-card">
+            <div class="sub-meta" style="font-weight:600;color:var(--accent);">Chorvoq / Charvak</div>
+            <div><b>Tue:</b> +1° / -9°C</div>
+            <div>-1° (13:00) · -3° (19:00)</div>
+          </div>
+          <div class="wx-card">
+            <div class="sub-meta" style="font-weight:600;color:var(--accent);">Amirsoy</div>
+            <div><b>Wed:</b> -1° / -8°C</div>
+            <div><b>-6° (10:00)</b> · 0–2 cm</div>
+          </div>
+        </div>
+        <div class="wx-warn">
+          <b>Uzhydromet freezing-rain &amp; icy-road warning:</b> Posted for mountain roads (expiry not visible). Recheck conditions each morning. If roads ice over, cancel the 35-min climb and stay warm indoors at Panoramic (pool, sauna, cinema, billiards). Emergency: <b>112</b> · Rescue: <b>1050</b>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER DIRECTORY -->
+  <section id="directory" class="panel">
+    <div class="panel-head">
+      <h2>Complete links, GPS &amp; phone directory</h2>
+      <span class="sub-meta">Verified 28 Dec 2026</span>
+    </div>
+    <div>
+      <table class="dir-tbl">
+        <thead>
+          <tr><th>Place / Service</th><th>GPS Coordinates</th><th>Phone / Contact</th><th>Direct Links</th></tr>
+        </thead>
+        <tbody id="dir-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Sticky Bottom Dock -->
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <div class="dock-stats">
+      <div class="dock-stat"><span>Group:</span><strong id="dock-g">6 adults</strong></div>
+      <div class="dock-stat"><span>Est. total:</span><strong class="gold" id="dock-pp">$0 / pp</strong></div>
+      <div class="dock-stat"><span>Day 1 drive:</span><strong id="dock-drv">0 min</strong></div>
+    </div>
+    <div class="dock-actions">
+      <a class="btn-link call" href="tel:112">112</a>
+      <a class="btn-link call" href="tel:1050">1050</a>
+      <a class="btn-link yandex" href="#tools">Messages</a>
+    </div>
+  </div>
+</div>
+
+<!-- Full-Screen Lightbox with Prev / Next -->
+<div id="lightbox" onclick="if(event.target===this) closeLb()">
+  <img id="lb-img" alt="Destination photo">
+  <div id="lb-cap"></div>
+  <div class="lb-bar">
+    <button class="lb-btn" onclick="stepLb(-1)">← Prev</button>
+    <button class="lb-btn" onclick="closeLb()">Close ✕</button>
+    <button class="lb-btn" onclick="stepLb(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const DATA = {"pins": [{"id": "panoramic", "short": "Panoramic", "name": "Panoramic Spa Hotel", "tag": "Home base · 0 min", "day": "Base", "lat": 41.645498, "lon": 69.94478, "x": 360, "y": 132, "color": "#B45309", "photo": "assets/photos/panoramic_extra_4.jpg", "summary": "1 Suyarov St, Chorvoq. Indoor heated pool, Finnish sauna, private mini-cinema, billiards (~200k/hr), restaurant.", "links": [{"label": "Yandex Maps", "url": "https://yandex.com/maps/?pt=69.94478,41.645498&z=16&l=map", "kind": "yandex"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.645498,69.94478", "kind": "web"}, {"label": "panoramic.uz", "url": "https://panoramic.uz/en-gb/about/", "kind": "web"}, {"label": "Call booking", "url": "tel:+998951989790", "kind": "call"}]}, {"id": "bochka", "short": "Bochka", "name": "Bochka (The Barrels)", "tag": "7–10 min · 5–8 km", "day": "Day 1", "lat": 41.62657, "lon": 69.93787, "x": 325, "y": 210, "color": "#1B4D7E", "photo": "assets/photos/wiki_bochka_shashlik.jpg", "summary": "Heated indoor tapchan halls serving fried marinka mountain fish, charcoal shashlik, hot mastava soup & tea (~80k–160k UZS).", "links": [{"label": "Yandex Maps", "url": "https://yandex.com/maps/?pt=69.93787,41.62657&z=16&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.62657,69.93787&rtt=auto", "kind": "route"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.62657,69.93787", "kind": "web"}]}, {"id": "chinorkent", "short": "Chinorkent", "name": "Chinorkent Gondola", "tag": "5–8 min · Open till 22:00", "day": "Day 1", "lat": 41.62324, "lon": 69.93397, "x": 248, "y": 232, "color": "#1B4D7E", "photo": "assets/photos/chinorkent_g3.jpg", "summary": "Doppelmayr cable car (115k UZS weekday RT) open daily 10:00–22:00, Turkish grill (Köfteci Ramiz / Köşebaşı) & Charvak views.", "links": [{"label": "Yandex Maps", "url": "https://yandex.com/maps/?pt=69.93397,41.62324&z=16&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.62324,69.93397&rtt=auto", "kind": "route"}, {"label": "chinorkent.uz", "url": "https://chinorkent.uz/", "kind": "web"}, {"label": "Call +998 95 100 00 88", "url": "tel:+998951000088", "kind": "call"}]}, {"id": "dam", "short": "Charvak Dam", "name": "Charvak Dam Overlook", "tag": "7–10 min · Free", "day": "Day 1", "lat": 41.627, "lon": 69.968, "x": 456, "y": 195, "color": "#1E6B52", "photo": "assets/photos/wiki_charvak_winter.jpg", "summary": "Turquoise winter reservoir rim framed by snowy peaks. Free roadside photography stops.", "links": [{"label": "Yandex Maps", "url": "https://yandex.com/maps/?pt=69.968,41.627&z=15&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.627,69.968&rtt=auto", "kind": "route"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.627,69.968", "kind": "web"}]}, {"id": "khodjikent", "short": "Khodjikent", "name": "Khodjikent Petroglyphs", "tag": "5–10 min · Free", "day": "Day 1", "lat": 41.578, "lon": 69.974, "x": 470, "y": 300, "color": "#1E6B52", "photo": "assets/photos/wiki_chorvoq_wall.jpg", "summary": "1st-millennium BC ibex rock carvings, 700-year-old Chinar plane trees, natural spring & hot tandoor green somsa (~25k–40k UZS).", "links": [{"label": "Yandex Maps", "url": "https://yandex.com/maps/?pt=69.974,41.578&z=15&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.578,69.974&rtt=auto", "kind": "route"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.578,69.974", "kind": "web"}]}, {"id": "chimgan", "short": "Chimgan", "name": "Chimgan Foothills", "tag": "30–35 min · Cash only", "day": "Day 2", "lat": 41.551, "lon": 70.025, "x": 565, "y": 335, "color": "#4B5B6D", "photo": "assets/photos/wiki_chimgan_winter.jpg", "summary": "Rustic cash-only hub: horseback riding (50k–150k), freelance ATVs (100k–250k), sleds (30k–100k/hr), old chairlift (50k–80k).", "links": [{"label": "Yandex Maps", "url": "https://yandex.com/maps/?pt=70.025,41.551&z=15&l=map", "kind": "yandex"}, {"label": "Route from Amirsoy", "url": "https://yandex.com/maps/?rtext=41.48671,69.94234~41.551,70.025&rtt=auto", "kind": "route"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.551,70.025", "kind": "web"}]}, {"id": "amirsoy", "short": "Amirsoy", "name": "Amirsoy Mountain Resort", "tag": "30–40 min · 22 km", "day": "Day 2", "lat": 41.48671, "lon": 69.94234, "x": 388, "y": 428, "color": "#1B4D7E", "photo": "assets/photos/wiki_amirsoy_mountains.jpg", "summary": "Skiing, Snow Tubing (150k), Ice Rink (75k/120k), 2,290m Summit (225k), Upper Parking (150k total) & MFC Lockers (35k/65k).", "links": [{"label": "Yandex Maps", "url": "https://yandex.com/maps/?pt=69.94234,41.48671&z=15&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.48671,69.94234&rtt=auto", "kind": "route"}, {"label": "tickets.amirsoy.com", "url": "https://tickets.amirsoy.com/", "kind": "web"}, {"label": "Call +998 71 200 22 90", "url": "tel:+998712002290", "kind": "call"}]}], "stages": [{"id": "stage1", "day": 1, "num": "Stage 1", "short": "S1 Depart", "time": "Tue 09:00 – 11:45", "title": "Tashkent departure with Yusuf & early hotel bag drop", "bag": "Yusuf's trunk → Panoramic reception hold", "drive_note": "~70 km · 2–2.5 hr (confirmed)", "route_url": "https://yandex.com/maps/?rtext=41.337317,69.180006~41.32,69.2619~41.645498,69.94478&rtt=auto", "route_label": "Full Tashkent → Panoramic route", "intro": "Leg 1 is confirmed at $80 USD cash on arrival. Send Yusuf the exact Tuzel pin tonight. Reaching Panoramic around 11:45 puts you two hours ahead of 14:00 check-in—drop and photograph all four small bags at reception immediately, and ask Yusuf to quote Wednesday's Amirsoy minivan while paying.", "options": [{"id": "s1-yusuf", "recommended": true, "cheap": false, "name": "Confirmed Yusuf minivan (3 Tashkent pickups)", "badge": "Confirmed · Leg 1", "drive_min": 0, "drive_txt": "Confirmed van", "photo": "assets/photos/wiki_webster.jpg", "cost_type": "group_usd", "cost_val": 80, "cost_label": "$80 USD cash total", "desc": "09:00 Jararyk Residential Area 15 → ~09:20 Webster University (Alisher Navoi St 13) → ~09:45 Tuzel (pin needed tonight). All 4 very small bags ride in the trunk.", "swap": "Ask reception at 11:45 for: room readiness, breakfast hours, checkout time, and exact men's/women's/mixed indoor pool & sauna schedule.", "links": [{"label": "Stop 1: Jararyk 15", "url": "https://yandex.com/maps?whatshere%5Bpoint%5D=69.18000563173018%2C41.33731726038966&whatshere%5Bzoom%5D=16.0&ll=69.18000563173018%2C41.337317260013876&z=16.0", "kind": "yandex"}, {"label": "Stop 2: Webster Univ.", "url": "https://yandex.com/maps/org/vebster_universiteti/33712719989", "kind": "yandex"}, {"label": "Stop 3: Tuzel search", "url": "https://yandex.com/maps/?text=Tuzel%2C%20Tashkent", "kind": "yandex"}, {"label": "Panoramic Hotel", "url": "https://yandex.com/maps/?pt=69.94478,41.645498&z=16&l=map", "kind": "yandex"}, {"label": "panoramic.uz", "url": "https://panoramic.uz/en-gb/about/", "kind": "web"}, {"label": "Call Panoramic", "url": "tel:+998951989790", "kind": "call"}]}]}, {"id": "stage2", "day": 1, "num": "Stage 2", "short": "S2 Early", "time": "Tue 11:45 – 14:20", "title": "Early arrival gap (2 hours before check-in)", "bag": "4 small bags safe at Panoramic reception", "drive_note": "0–10 min from hotel", "route_url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.578,69.974~41.62657,69.93787~41.627,69.968&rtt=auto", "route_label": "Day 1 local loop (Yandex)", "intro": "Everything below sits 0 to 10 minutes from Panoramic Spa Hotel. Reception can call two local taxis (~30k–60k UZS per car per hop) so you never wait on Yandex Go in the mountains.", "options": [{"id": "s2-khodjikent-bochka", "recommended": true, "cheap": false, "name": "Khodjikent plane trees & petroglyphs + Bochka feast & Dam view", "badge": "Recommended · Best mix", "drive_min": 12, "drive_txt": "5 min + 5 min", "photo": "assets/photos/wiki_bochka_shashlik.jpg", "cost_type": "pp_uzs", "cost_val": 140000, "cost_label": "~110k–170k UZS (~$9–$13 pp)", "desc": "Walk beneath 700-year-old Chinar trees and 1st-millennium BC ibex rock carvings (free), then settle into heated indoor tapchans at Bochka for fried marinka fish, shashlik, hot mastava soup & Charvak Dam photos.", "swap": "Order hot tandoor green somsa + shared soup & tea (~40k–55k UZS / $3–$4 pp) for the exact same stop at a third of the price.", "links": [{"label": "Khodjikent (Yandex)", "url": "https://yandex.com/maps/?pt=69.974,41.578&z=15&l=map", "kind": "yandex"}, {"label": "Bochka (Yandex)", "url": "https://yandex.com/maps/?pt=69.93787,41.62657&z=16&l=map", "kind": "yandex"}, {"label": "Charvak Dam", "url": "https://yandex.com/maps/?pt=69.968,41.627&z=15&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.62657,69.93787&rtt=auto", "kind": "route"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.62657,69.93787", "kind": "web"}]}, {"id": "s2-shoestring", "recommended": false, "cheap": true, "name": "Khodjikent free walk + tandoor somsa, tea & Dam overlook", "badge": "Free / cheap swap", "drive_min": 10, "drive_txt": "5–8 min", "photo": "assets/photos/wiki_chorvoq_wall.jpg", "cost_type": "pp_uzs", "cost_val": 45000, "cost_label": "~35k–55k UZS (~$3–$4 pp)", "desc": "Free walk under the ancient Chinar trees & petroglyphs, steaming clay-oven green somsa with mountain honey tea, plus a free 15-minute photo stop at the Charvak Dam rim.", "swap": "Zero paid attractions—includes estimated shared local taxi split (~15k UZS pp) + hot somsa & tea.", "links": [{"label": "Khodjikent (Yandex)", "url": "https://yandex.com/maps/?pt=69.974,41.578&z=15&l=map", "kind": "yandex"}, {"label": "Charvak Dam", "url": "https://yandex.com/maps/?pt=69.968,41.627&z=15&l=map", "kind": "yandex"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.578,69.974", "kind": "web"}]}, {"id": "s2-hotel", "recommended": false, "cheap": false, "name": "Stay on-site: Panoramic hotel restaurant lunch", "badge": "0 min drive · Bad-weather safe", "drive_min": 0, "drive_txt": "0 min", "photo": "assets/photos/panoramic_restaurant.jpg", "cost_type": "pp_uzs", "cost_val": 120000, "cost_label": "Menu on-site (~100k–160k est.)", "desc": "Zero extra driving if freezing rain hits or the group wants a warm indoor rest right after the 09:00 Tashkent pickup until 14:00 room keys open.", "swap": "Confirm menu prices and lunch service hours directly on arrival.", "links": [{"label": "Panoramic Hotel", "url": "https://yandex.com/maps/?pt=69.94478,41.645498&z=16&l=map", "kind": "yandex"}, {"label": "panoramic.uz", "url": "https://panoramic.uz/en-gb/about/", "kind": "web"}, {"label": "Call Panoramic", "url": "tel:+998951989790", "kind": "call"}]}]}, {"id": "stage3", "day": 1, "num": "Stage 3", "short": "S3 Sunset", "time": "Tue 14:00 – 19:00", "title": "Check-in & golden-hour into night adventure", "bag": "Unpacked in your 3 rooms (or 4 rooms for 8)", "drive_note": "5–8 min (local) or 30 min (Chimgan)", "route_url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.62324,69.93397&rtt=auto", "route_label": "Route Panoramic → Chinorkent", "intro": "Check in at 14:00, hand over passports for registration, and grab Panoramic's indoor pool/sauna schedule. Sunset arrives around 17:00 and air drops to -3°C—timing Chinorkent for 16:15 lets you catch daylight views and night lights in one 5-minute trip.", "options": [{"id": "s3-chinorkent", "recommended": true, "cheap": false, "name": "Chinorkent sunset-to-night gondola (16:15) + Turkish grill dinner", "badge": "Recommended · Open till 22:00", "drive_min": 10, "drive_txt": "5–8 min each way", "photo": "assets/photos/chinorkent_g3.jpg", "cost_type": "pp_uzs", "cost_val": 285000, "cost_label": "115k lift + 120k–250k dinner (~$22 pp)", "desc": "Ascend at 16:15 on the modern Doppelmayr gondola (half the price of Amirsoy's summit lift), watch sunset over Charvak turn into lit valley views (open 10:00–22:00 weather permitting), then dine at Köfteci Ramiz or Köşebaşı.", "swap": "Skip the sit-down grill and eat dinner back at Bochka (~80k–120k UZS) to keep the whole evening around ~$15–$18 pp.", "links": [{"label": "Chinorkent (Yandex)", "url": "https://yandex.com/maps/?pt=69.93397,41.62324&z=16&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.62324,69.93397&rtt=auto", "kind": "route"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.62324,69.93397", "kind": "web"}, {"label": "chinorkent.uz", "url": "https://chinorkent.uz/", "kind": "web"}, {"label": "Call +998 95 100 00 88", "url": "tel:+998951000088", "kind": "call"}]}, {"id": "s3-free-sunset", "recommended": false, "cheap": true, "name": "Free golden-hour reservoir loop + Bochka tapchan dinner", "badge": "Free / cheap swap", "drive_min": 14, "drive_txt": "7–10 min", "photo": "assets/photos/wiki_charvak_lake.jpg", "cost_type": "pp_uzs", "cost_val": 100000, "cost_label": "$0 views + ~90k–120k dinner (~$8 pp)", "desc": "Watch the 17:00 mountain sunset from free Charvak reservoir overlooks or Chorvoq Oromgohi shoreline (small gate fee if entering), then warm up over a hearty dinner at Bochka.", "swap": "Optional splurge along this shore: tandem winter paragliding near Yusufkhona (~500k–800k UZS / $40–$65, clear calm wind only).", "links": [{"label": "Charvak Dam", "url": "https://yandex.com/maps/?pt=69.968,41.627&z=15&l=map", "kind": "yandex"}, {"label": "Chorvoq Oromgohi", "url": "https://yandex.com/maps/?text=Charvak%20Oromgohi%20Yusufkhona", "kind": "yandex"}, {"label": "Bochka Dinner", "url": "https://yandex.com/maps/?pt=69.93787,41.62657&z=16&l=map", "kind": "yandex"}]}, {"id": "s3-chimgan", "recommended": false, "cheap": false, "name": "Chimgan afternoon cash-only run (horses, ATVs, sleds)", "badge": "30–35 min · Cash UZS only", "drive_min": 65, "drive_txt": "30–35 min each way", "photo": "assets/photos/wiki_chimgan_winter.jpg", "cost_type": "pp_uzs", "cost_val": 240000, "cost_label": "50k–250k activities + driver (~$19 pp)", "desc": "Horseback riding in snowy gorges (50k–150k), freelance ATVs (100k–250k for 15–30m—half of Amirsoy), sledding (30k–100k/hr), old single-chair lift (50k–80k). Leave by 16:30 before dark and icy roads.", "swap": "Better done as a quick 15-min swing on Day 2 from Amirsoy so you save an hour of driving today!", "links": [{"label": "Chimgan (Yandex)", "url": "https://yandex.com/maps/?pt=70.025,41.551&z=15&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.551,70.025&rtt=auto", "kind": "route"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.551,70.025", "kind": "web"}]}]}, {"id": "stage4", "day": 1, "num": "Stage 4", "short": "S4 Night", "time": "Tue 19:30 – 23:00", "title": "Warm night indoors & 21:00 Day 2 minivan lock-in", "bag": "Safe in rooms · Pack 1 dry-shoes bag for Wed", "drive_note": "0 min (on-site) vs 70 min RT (Amirsoy)", "route_url": "https://yandex.com/maps/?pt=69.94478,41.645498&z=16&l=map", "route_label": "Panoramic on Yandex Maps", "intro": "Amirsoy has no night skiing (slopes close at 16:00). Staying on-site at Panoramic gives you an included indoor heated pool, Finnish sauna, and private mini-cinema with zero icy night driving.", "options": [{"id": "s4-panoramic", "recommended": true, "cheap": true, "name": "Panoramic indoor heated pool, Finnish sauna, cinema & billiards", "badge": "Recommended · Free / $2.60 split", "drive_min": 0, "drive_txt": "0 min drive", "photo": "assets/photos/panoramic_extra_4.jpg", "cost_type": "group_uzs", "cost_val": 200000, "cost_label": "Pool/sauna/cinema $0* · Billiards 200k/hr", "desc": "Indoor heated pool, Finnish sauna, and private mini-cinema room are included in standard stays (per panoramic.uz—confirm men's/women's/mixed hours at check-in). Split billiards (200k/hr) plus 10-min stargazing outside.", "swap": "Skip billiards for a $0 evening—saves $44–$58/pp and 70 minutes of freezing road time vs Amirsoy's Red Rock Spa.", "links": [{"label": "panoramic.uz", "url": "https://panoramic.uz/en-gb/about/", "kind": "web"}, {"label": "Call reception", "url": "tel:+998951989790", "kind": "call"}, {"label": "Booking desk 2", "url": "tel:+998715022040", "kind": "call"}]}, {"id": "s4-redrock", "recommended": false, "cheap": false, "name": "Amirsoy Red Rock Hammam & Spa — private 3-hour group buyout", "badge": "Luxury splurge · Open till 23:00", "drive_min": 70, "drive_txt": "35 min each way", "photo": "assets/photos/wiki_amirsoy_chalets.jpg", "cost_type": "group_uzs", "cost_val": 4500000, "cost_label": "4,500,000 UZS total (up to 10 guests)", "desc": "Entire private wellness complex for 3 hours: Turkish hammam, Finnish sauna, Russian banya, steaming outdoor mountain jacuzzi in the snow, cedar plunge pools & fireplace lounge. Must reserve ahead + arrange waiting driver.", "swap": "Extra hour 1.5M UZS; optional venik steam/massage 500k–600k extra. Panoramic's included pool & sauna is the $0 swap.", "links": [{"label": "Red Rock Spa page", "url": "https://amirsoy.com/activity/red-rock-hammam-spa", "kind": "web"}, {"label": "Amirsoy (Yandex)", "url": "https://yandex.com/maps/?pt=69.94234,41.48671&z=15&l=map", "kind": "yandex"}, {"label": "Route from hotel", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.48671,69.94234&rtt=auto", "kind": "route"}, {"label": "Call Amirsoy", "url": "tel:+998712002290", "kind": "call"}]}, {"id": "s4-charos-layner", "recommended": false, "cheap": false, "name": "Day-pass inquiry: Charos outdoor hot tub or Layner karaoke/PS5", "badge": "Call ahead · Occupancy dependent", "drive_min": 40, "drive_txt": "15–30 min each way", "photo": "assets/photos/panoramic_h7.jpg", "cost_type": "pp_uzs", "cost_val": 200000, "cost_label": "Confirm fee by phone first", "desc": "Charos Family Resort (Yusufkhona) features a steaming outdoor wooden hot tub; Layner Resort (Chimgan) has karaoke booths & PS5. Both prioritize hotel guests on winter holidays—never drive over without calling first.", "swap": "Panoramic's on-site cinema, pool & billiards require zero phone negotiation or winter driving.", "links": [{"label": "charos.uz", "url": "https://charos.uz/", "kind": "web"}, {"label": "Call Charos", "url": "tel:+998951935959", "kind": "call"}, {"label": "layner.uz", "url": "https://layner.uz/", "kind": "web"}, {"label": "Call Layner", "url": "tel:+998712076767", "kind": "call"}]}]}, {"id": "stage5", "day": 2, "num": "Stage 5", "short": "S5 Bags", "time": "Wed 08:30 – 09:30", "title": "Day 2 transport, Amirsoy parking & where the 4 bags stay", "bag": "Upper Lot waiting van trunk ($0) OR MFC lockers (~$1–$2 pp)", "drive_note": "30–40 min climb (22 km)", "route_url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.48671,69.94234&rtt=auto", "route_label": "Route Panoramic → Amirsoy", "intro": "Check out by 08:30 to beat morning ticket queues. For 6–8 adults, driving a single waiting minivan straight to Upper Parking beside the MFC Main Building beats paying 720k–960k UZS on the lower Express lift—and solves bag storage for $0.", "options": [{"id": "s5-upper-trunk", "recommended": true, "cheap": true, "name": "Plan A: Waiting minivan to Upper Parking (150k) + bags locked in trunk", "badge": "Recommended · Saves $50+ for group", "drive_min": 35, "drive_txt": "35 min up + straight home", "photo": "assets/photos/wiki_amirsoy_winter.jpg", "cost_type": "group_uzs", "cost_val": 1300000, "cost_label": "~1.15M van* + 150k Upper Parking total", "desc": "One waiting minivan (~1.0–1.2M UZS full day + 150k weekday Upper Parking 08:30–17:00) parks right beside the MFC Main Building. Lock all 4 small bags in the trunk ($0 lockers, easy lunchtime dry-gear access). Keep passports, cards & phones on you. Confirm winter tires!", "swap": "Avoids 6–8 × 120k UZS (720k–960k) lower Express tickets just to get up the mountain AND guarantees your 15:30 ride home.", "links": [{"label": "Panoramic → Amirsoy", "url": "https://yandex.com/maps/?rtext=41.645498,69.94478~41.48671,69.94234&rtt=auto", "kind": "route"}, {"label": "Amirsoy (Yandex)", "url": "https://yandex.com/maps/?pt=69.94234,41.48671&z=15&l=map", "kind": "yandex"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.48671,69.94234", "kind": "web"}, {"label": "Parking info", "url": "https://www.shipownik.uz/en/skipass/", "kind": "web"}]}, {"id": "s5-lower-locker", "recommended": false, "cheap": false, "name": "Plan B: Free Lower Lot + Express up + MFC Main Building Lockers", "badge": "Backup · If icy road or 2 separate transfers", "drive_min": 40, "drive_txt": "Lower lot + gondola", "photo": "assets/photos/panoramic_facilities.jpg", "cost_type": "group_uzs", "cost_val": 1350000, "cost_label": "Separate rides* + 65k–130k lockers (+120k Express pp)", "desc": "Use this if snow/ice restricts the upper road or you don't keep a waiting van. Take the 10-seat Express gondola up to MFC Main Building and rent 1–2 Large lockers (65k UZS/day; Medium 35k—2025/26 ref, confirm 2026/27). Photograph your card & receipt.", "swap": "All 4 very small bags fit into 1–2 Large lockers (~$1–$2 pp), though riding Express adds 120k UZS per person.", "links": [{"label": "MFC Lockers info", "url": "https://www.shipownik.uz/en/place/am-locker/", "kind": "web"}, {"label": "Amirsoy (Yandex)", "url": "https://yandex.com/maps/?pt=69.94234,41.48671&z=15&l=map", "kind": "yandex"}, {"label": "Call road/lift status", "url": "tel:+998712002290", "kind": "call"}]}]}, {"id": "stage6", "day": 2, "num": "Stage 6", "short": "S6 Amirsoy", "time": "Wed 09:30 – 14:50", "title": "Amirsoy plateau snow session, lunch & optional Chimgan swing", "bag": "Locked in waiting van trunk (or MFC lockers)", "drive_note": "0 min on plateau (+15 min if Chimgan)", "route_url": "https://yandex.com/maps/?rtext=41.48671,69.94234~41.551,70.025~41.32,69.2619&rtt=auto", "route_label": "Amirsoy → Chimgan → Tashkent", "intro": "Every track below sits side-by-side on the same plateau—split up for the morning and reunite at 12:30 for lunch. Check live ski/ice operations via Amirsoy's desk (+998 71 200 22 90) or reload chip cards at tickets.amirsoy.com.", "options": [{"id": "s6-tubing-rink", "recommended": true, "cheap": false, "name": "Zero-skill group fun: Snow Tubing Park + Ice Rink + casual lunch", "badge": "Recommended · Best value snow day", "drive_min": 0, "drive_txt": "0 min on plateau", "photo": "assets/photos/wiki_amirsoy_winter_view.jpg", "cost_type": "pp_uzs", "cost_val": 380000, "cost_label": "150k tubing + 75k card + 75k rink + ~80k meal (~$30 pp)", "desc": "Dedicated Snow Tubing lanes with lift (~150k weekday / 170k holiday) + open-air 70×41m Ice Rink (75k for 30 min · 120k for 1 hr · 215k for 3 people; confirm frozen) + warm lagman/tea lunch.", "swap": "Skip the rink & chip card if you just want free snowy chalet walking + a $6 hot lunch!", "links": [{"label": "Amirsoy Tubing", "url": "https://amirsoy.com/activity/tubing", "kind": "web"}, {"label": "tickets.amirsoy.com", "url": "https://tickets.amirsoy.com/", "kind": "web"}, {"label": "Restaurants", "url": "https://amirsoy.com/restaurants", "kind": "web"}, {"label": "Call rink status", "url": "tel:+998712002290", "kind": "call"}]}, {"id": "s6-free-chimgan", "recommended": false, "cheap": true, "name": "Free snowy chalet village walk + $6 lunch + 15-min Chimgan horses/sleds", "badge": "Free / cheap swap", "drive_min": 15, "drive_txt": "+15 min on road home", "photo": "assets/photos/wiki_chimgan_winter.jpg", "cost_type": "pp_uzs", "cost_val": 160000, "cost_label": "$0 village + ~80k lunch + 50k–100k Chimgan (~$12 pp)", "desc": "Walking Amirsoy's snowy wooden chalet village and mountain decks costs $0 once you drive up. After a $6 base-terrace lagman, swing 15 minutes to Chimgan on the road home for cash-only horseback riding (50k–150k) or sleds (30k–50k/hr).", "swap": "Skips ski cards, rentals & $19–$72 Amirsoy quads completely while still delivering alpine snow and horses.", "links": [{"label": "Amirsoy → Chimgan", "url": "https://yandex.com/maps/?rtext=41.48671,69.94234~41.551,70.025&rtt=auto", "kind": "route"}, {"label": "Chimgan (Yandex)", "url": "https://yandex.com/maps/?pt=70.025,41.551&z=15&l=map", "kind": "yandex"}, {"label": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=41.551,70.025", "kind": "web"}]}, {"id": "s6-summit", "recommended": false, "cheap": false, "name": "2,290m Summit Gondolas (Express + Prima) + Restaurant 2290 / Alpina", "badge": "Scenic summit & dining", "drive_min": 0, "drive_txt": "Lifts close 17:00", "photo": "assets/photos/wiki_amirsoy_clouds.jpg", "cost_type": "pp_uzs", "cost_val": 525000, "cost_label": "~225k lifts + 150k–350k lunch (~$41 pp)", "desc": "Ride Express + Prima gondolas to the 2,290 m ridge above the clouds for sweeping Chatkal & Big Chimgan views, then dine over wood-ember grill at summit Restaurant 2290 or Alpina (~350k avg).", "swap": "Express-only single hop is 120k UZS (~$9), or enjoy free Upper Plateau terraces and casual base food ($5–$8).", "links": [{"label": "Restaurants", "url": "https://amirsoy.com/restaurants", "kind": "web"}, {"label": "tickets.amirsoy.com", "url": "https://tickets.amirsoy.com/", "kind": "web"}, {"label": "Snow forecast", "url": "https://www.snowiest.app/amirsoy/snow-forecast", "kind": "web"}]}, {"id": "s6-full-ski", "recommended": false, "cheap": false, "name": "Full Skiing / Snowboarding (pass + card + MFC rental + lunch)", "badge": "Full ski · Lifts 09:00–16:00", "drive_min": 0, "drive_txt": "0 min on plateau", "photo": "assets/photos/wiki_amirsoy_mountains.jpg", "cost_type": "pp_uzs", "cost_val": 780000, "cost_label": "320k–380k pass + 75k card + ~185k gear + meal (~$61 pp)", "desc": "Groomed runs from 09:00–16:00. Half-day pass (12:00–16:00) drops to 240k–270k; learner area 230k. Boots/helmet/jacket rent separately (35k–110k each). Private Ski Academy lessons start ~800k+ UZS. Bring ID for rental deposit.", "swap": "Switch to a half-day pass from 12:00 (saves ~100k UZS) or Snow Tubing ($12) for beginners.", "links": [{"label": "Ski pass guide", "url": "https://www.shipownik.uz/en/skipass/", "kind": "web"}, {"label": "Buy/reload pass", "url": "https://tickets.amirsoy.com/", "kind": "web"}, {"label": "amirsoy.com", "url": "https://amirsoy.com/", "kind": "web"}, {"label": "Snow forecast", "url": "https://www.snowiest.app/amirsoy/snow-forecast", "kind": "web"}]}]}, {"id": "stage7", "day": 2, "num": "Stage 7", "short": "S7 Exit", "time": "Wed 14:50 – 18:00", "title": "Hard exit countdown, black-ice safety & drive to Tashkent", "bag": "Dry shoes on · 4 bags in return van", "drive_note": "15:30 depart → ~17:30–18:00 Tashkent", "route_url": "https://yandex.com/maps/?rtext=41.48671,69.94234~41.32,69.2619&rtt=auto", "route_label": "Amirsoy → Tashkent route", "intro": "Set a hard 14:50 phone alarm to beat the 15:30 rental-return rush, pull on dry socks and shoes at the van, and descend while daylight holds before freezing air turns road spray into black ice.", "options": [{"id": "s7-exit", "recommended": true, "cheap": true, "name": "14:50 Alarm → 15:30 Departure (included in Day 2 waiting van)", "badge": "Safety protocol · $0 extra", "drive_min": 0, "drive_txt": "Straight to Tashkent", "photo": "assets/photos/wiki_charvak_winter.jpg", "cost_type": "free", "cost_val": 0, "cost_label": "Included in Day 2 van", "desc": "14:50 return rentals → 15:10 collect locker bags (if Plan B) & swap wet boots for dry shoes → 15:30 depart before sunset. Drop-offs across Tashkent (~17:30–18:00).", "swap": "If Uzhydromet freezing rain closes upper roads on Wed morning, skip the climb and hold safely indoors at Panoramic (pool, sauna, cinema, billiards).", "links": [{"label": "Return route (Yandex)", "url": "https://yandex.com/maps/?rtext=41.48671,69.94234~41.32,69.2619&rtt=auto", "kind": "route"}, {"label": "Emergency 112", "url": "tel:112", "kind": "call"}, {"label": "Rescue 1050", "url": "tel:1050", "kind": "call"}, {"label": "Snow forecast", "url": "https://www.snowiest.app/amirsoy/snow-forecast", "kind": "web"}]}]}], "gallery": [{"src": "assets/photos/wiki_charvak_winter.jpg", "caption": "Charvak Reservoir in winter snow", "loc": "Charvak"}, {"src": "assets/photos/panoramic_extra_4.jpg", "caption": "Panoramic Spa Hotel lit up in snow", "loc": "Panoramic"}, {"src": "assets/photos/panoramic_h7.jpg", "caption": "Panoramic Spa Hotel winter courtyard", "loc": "Panoramic"}, {"src": "assets/photos/panoramic_extra_7.jpg", "caption": "Panoramic Spa Hotel room interior", "loc": "Panoramic"}, {"src": "assets/photos/panoramic_restaurant.jpg", "caption": "Panoramic Spa Hotel restaurant", "loc": "Panoramic"}, {"src": "assets/photos/panoramic_facilities.jpg", "caption": "Panoramic breakfast buffet", "loc": "Panoramic"}, {"src": "assets/photos/wiki_webster.jpg", "caption": "Webster University Tashkent (Stop 2)", "loc": "Tashkent"}, {"src": "assets/photos/wiki_chorvoq_wall.jpg", "caption": "Charvak Dam & Khodjikent cliffs", "loc": "Charvak"}, {"src": "assets/photos/wiki_charvak_lake.jpg", "caption": "Charvak turquoise winter shoreline", "loc": "Charvak"}, {"src": "assets/photos/wiki_bochka_shashlik.jpg", "caption": "Uzbek charcoal shashlik (Bochka hub)", "loc": "Bochka"}, {"src": "assets/photos/chinorkent_g5.jpg", "caption": "Chinorkent gondola over Charvak lake", "loc": "Chinorkent"}, {"src": "assets/photos/chinorkent_g3.jpg", "caption": "Chinorkent night gondola (open till 22:00)", "loc": "Chinorkent"}, {"src": "assets/photos/chinorkent_g1.jpg", "caption": "Chinorkent complex & Köfteci Ramiz", "loc": "Chinorkent"}, {"src": "assets/photos/chinorkent_g4.jpg", "caption": "Chinorkent terminal & snowy peaks", "loc": "Chinorkent"}, {"src": "assets/photos/wiki_chimgan_winter.jpg", "caption": "Chimgan peaks in golden afternoon light", "loc": "Chimgan"}, {"src": "assets/photos/wiki_amirsoy_winter.jpg", "caption": "Amirsoy snowy mountain approach", "loc": "Amirsoy"}, {"src": "assets/photos/wiki_amirsoy_mountains.jpg", "caption": "Amirsoy groomed ski slope (Charlie 31)", "loc": "Amirsoy"}, {"src": "assets/photos/wiki_amirsoy_winter_view.jpg", "caption": "Amirsoy winter alpine terrain", "loc": "Amirsoy"}, {"src": "assets/photos/wiki_amirsoy_clouds.jpg", "caption": "Amirsoy 2,290 m summit above the clouds", "loc": "Amirsoy"}, {"src": "assets/photos/wiki_amirsoy_chalets.jpg", "caption": "Amirsoy wooden chalets & Red Rock Spa area", "loc": "Amirsoy"}]};
+const UZS_PER_USD = 12850;
+let groupSize = 6;
+let activePinId = "panoramic";
+let activeGalLoc = "All";
+let lbIndex = 0;
+let selected = {
+  stage1: "s1-yusuf",
+  stage2: "s2-khodjikent-bochka",
+  stage3: "s3-chinorkent",
+  stage4: "s4-panoramic",
+  stage5: "s5-upper-trunk",
+  stage6: "s6-tubing-rink",
+  stage7: "s7-exit",
+};
+
+const CHECK_ITEMS = [
+  "Send Yusuf the exact Tuzel pickup pin on Telegram tonight",
+  "Pack $80 crisp USD cash for Yusuf + UZS cash for Chimgan/taxis/somsa",
+  "Confirm Panoramic Spa Hotel booking (3 rooms for 6, or 4th room if 8 travel)",
+  "At 11:45 bag drop: photograph 4 bags at reception & ask pool/sauna hours",
+  "Ask Yusuf on arrival to quote Day 2 Amirsoy Upper Parking wait-and-return (winter tires!)",
+  "Pack thermal layers, waterproof grip boots, gloves, sunglasses & 1 spare pair of dry socks/shoes",
+  "Recheck Uzhydromet icy-road warning & Amirsoy lift status (+998 71 200 22 90) on Wed morning",
+  "Set hard 14:50 phone alarm on Wednesday to return rentals & depart Amirsoy by 15:30",
+];
+
+function optCostPP_UZS(opt) {
+  if (opt.cost_type === "free") return 0;
+  if (opt.cost_type === "pp_uzs") return opt.cost_val;
+  if (opt.cost_type === "group_uzs") return Math.round(opt.cost_val / groupSize);
+  if (opt.cost_type === "group_usd") return Math.round((opt.cost_val * UZS_PER_USD) / groupSize);
+  return 0;
+}
+function fmtUZS(n) { return n.toLocaleString("en-US") + " UZS"; }
+function fmtUSD(uzs) { return "$" + (uzs / UZS_PER_USD).toFixed(uzs / UZS_PER_USD < 10 ? 2 : 0); }
+
+function openLightboxSrc(src, cap) {
+  const idx = DATA.gallery.findIndex(g => g.src === src);
+  lbIndex = idx >= 0 ? idx : 0;
+  document.getElementById("lb-img").src = src;
+  document.getElementById("lb-cap").textContent = cap || (DATA.gallery[lbIndex] ? DATA.gallery[lbIndex].caption : "");
+  document.getElementById("lightbox").classList.add("open");
+}
+function stepLb(delta) {
+  lbIndex = (lbIndex + delta + DATA.gallery.length) % DATA.gallery.length;
+  const item = DATA.gallery[lbIndex];
+  document.getElementById("lb-img").src = item.src;
+  document.getElementById("lb-cap").textContent = item.caption + " · " + item.loc;
+}
+function closeLb() { document.getElementById("lightbox").classList.remove("open"); }
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowRight") stepLb(1);
+  if (e.key === "ArrowLeft") stepLb(-1);
+});
+
+function renderMap() {
+  const g = document.getElementById("map-pins-layer");
+  g.innerHTML = DATA.pins.map(p => {
+    const active = p.id === activePinId;
+    const r = active ? 11 : 8;
+    return `
+      <g class="pin-g" onclick="selectPin('${p.id}')" tabindex="0" role="button" aria-label="${p.name}">
+        ${active ? `<circle cx="${p.x}" cy="${p.y}" r="20" fill="${p.color}" fill-opacity="0.18"/>` : ""}
+        <circle class="pin-dot" cx="${p.x}" cy="${p.y}" r="${r}" fill="${p.color}" stroke="#FFFFFF" stroke-width="2.5"/>
+        <rect x="${p.x + 14}" y="${p.y - 13}" width="${p.name.length * 7.6 + 18}" height="24" rx="5" fill="${active ? '#111821' : '#FFFFFF'}" fill-opacity="${active ? '0.94' : '0.9'}" stroke="${active ? p.color : '#D5DEE7'}" stroke-width="1.2"/>
+        <text x="${p.x + 23}" y="${p.y + 3}" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${active ? '#FFFFFF' : '#111821'}">${p.name}</text>
+      </g>`;
+  }).join("");
+
+  document.getElementById("pin-bar").innerHTML = DATA.pins.map(p =>
+    `<button class="pin-chip ${p.id === activePinId ? 'active' : ''}" onclick="selectPin('${p.id}')">${p.short}</button>`
+  ).join("");
+
+  const pin = DATA.pins.find(x => x.id === activePinId) || DATA.pins[0];
+  const linksHtml = pin.links.map(l => `<a class="btn-link ${l.kind}" href="${l.url}" ${l.kind==='call'?'':'target="_blank" rel="noopener"'}>${l.label}${l.kind==='call'?'':' ↗'}</a>`).join("");
+  document.getElementById("pin-detail").innerHTML = `
+    <img src="${pin.photo}" alt="${pin.name}" onclick="openLightboxSrc('${pin.photo}','${pin.name}')">
+    <div>
+      <div class="pin-title-row">
+        <h3>${pin.name}</h3>
+        <span class="tag-sm ${pin.day === 'Base' ? 'ochre' : ''}">${pin.tag}</span>
+        <span class="sub-meta">${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}</span>
+      </div>
+      <p class="sub-meta" style="color:var(--ink);">${pin.summary}</p>
+      <div class="link-row">${linksHtml}</div>
+    </div>`;
+}
+
+function selectPin(id) { activePinId = id; renderMap(); }
+
+function renderStages() {
+  const d1 = document.getElementById("day1-stages");
+  const d2 = document.getElementById("day2-stages");
+  d1.innerHTML = ""; d2.innerHTML = "";
+
+  DATA.stages.forEach(st => {
+    const optsHtml = st.options.map(o => {
+      const isSel = selected[st.id] === o.id;
+      const ppUZS = optCostPP_UZS(o);
+      const ppUSD = fmtUSD(ppUZS);
+      const badgeCls = o.recommended ? "rec" : (o.cheap ? "cheap" : "");
+      const linksHtml = o.links.map(l => `<a class="btn-link ${l.kind}" href="${l.url}" ${l.kind === 'call' ? '' : 'target="_blank" rel="noopener"'}>${l.label}${l.kind === 'call' ? '' : ' ↗'}</a>`).join("");
+      return `
+        <article class="opt-card ${isSel ? 'selected' : ''}">
+          <div class="opt-photo-wrap" onclick="openLightboxSrc('${o.photo}','${o.name.replace(/'/g, "")}')">
+            <img src="${o.photo}" alt="${o.name}">
+            <div class="opt-photo-top">
+              <span class="photo-badge ${badgeCls}">${o.badge}</span>
+              <span class="photo-badge">${o.drive_txt}</span>
+            </div>
+          </div>
+          <div class="opt-body">
+            <div class="opt-title-line">
+              <h4>${o.name}</h4>
+              <button class="select-btn" onclick="pickOption('${st.id}','${o.id}')">${isSel ? 'Selected ✓' : 'Select'}</button>
+            </div>
+            <div class="price-strip">
+              <strong>${ppUZS === 0 ? '$0' : ppUSD + ' / pp'}</strong>
+              <span>${o.cost_label}</span>
+            </div>
+            <p>${o.desc}</p>
+            ${o.swap ? `<div class="swap-callout"><b>Tip / swap:</b> ${o.swap}</div>` : ""}
+            <div class="link-row">${linksHtml}</div>
+          </div>
+        </article>`;
+    }).join("");
+
+    const block = `
+      <div class="stage-block" id="${st.id}">
+        <div class="stage-bar">
+          <div>
+            <div class="stage-meta-pills">
+              <span class="tag-sm">${st.num} · ${st.time}</span>
+              <span class="tag-sm ochre">Bags: ${st.bag}</span>
+              <span class="tag-sm spruce">${st.drive_note}</span>
+            </div>
+            <h3>${st.title}</h3>
+            <p class="stage-intro">${st.intro}</p>
+          </div>
+          <a class="btn-link route" href="${st.route_url}" target="_blank" rel="noopener">${st.route_label} ↗</a>
+        </div>
+        <div class="opt-grid">${optsHtml}</div>
+      </div>`;
+
+    if (st.day === 1) d1.innerHTML += block;
+    else d2.innerHTML += block;
+  });
+}
+
+function renderGallery() {
+  const locs = ["All", "Panoramic", "Charvak", "Bochka", "Chinorkent", "Amirsoy", "Chimgan", "Tashkent"];
+  document.getElementById("gal-filters").innerHTML = locs.map(l =>
+    `<button class="gal-btn ${l === activeGalLoc ? 'active' : ''}" onclick="setGalLoc('${l}')">${l}</button>`
+  ).join("");
+  const items = activeGalLoc === "All" ? DATA.gallery : DATA.gallery.filter(x => x.loc === activeGalLoc);
+  document.getElementById("gal-grid").innerHTML = items.map(it => `
+    <div class="gal-item" onclick="openLightboxSrc('${it.src}','${it.caption.replace(/'/g, "")}')">
+      <img src="${it.src}" alt="${it.caption}">
+      <div class="gal-cap">${it.caption}</div>
+    </div>`).join("");
+}
+function setGalLoc(l) { activeGalLoc = l; renderGallery(); }
+
+function updateSummary() {
+  let totalPP_UZS = 0;
+  let day1Drive = 0;
+  const picks = [];
+
+  DATA.stages.forEach(st => {
+    const opt = st.options.find(o => o.id === selected[st.id]) || st.options[0];
+    const pp = optCostPP_UZS(opt);
+    totalPP_UZS += pp;
+    if (st.day === 1) day1Drive += opt.drive_min;
+    picks.push({ stage: st.num, name: opt.name, pp });
+  });
+
+  const totalUSD = totalPP_UZS / UZS_PER_USD;
+  const groupUSD = totalUSD * groupSize;
+
+  document.getElementById("top-total").textContent = "$" + Math.round(totalUSD);
+  document.getElementById("kpi-g").textContent = groupSize;
+  document.getElementById("kpi-usd").textContent = "$" + Math.round(totalUSD);
+  document.getElementById("kpi-uzs").textContent = fmtUZS(totalPP_UZS) + " · excl. rooms";
+  document.getElementById("kpi-drive").textContent = "~" + day1Drive + " min";
+  document.getElementById("kpi-group-tot").textContent = "Group (" + groupSize + "): ~$" + Math.round(groupUSD);
+
+  document.getElementById("dock-g").textContent = groupSize + " adults";
+  document.getElementById("dock-pp").textContent = "$" + Math.round(totalUSD) + " / pp · ~" + day1Drive + "m";
+  document.getElementById("dock-drv").textContent = "~" + day1Drive + " min";
+
+  document.getElementById("picks-list").innerHTML = picks.map(p => `
+    <div class="pick-item">
+      <span><b>${p.stage}:</b> ${p.name.slice(0, 36)}${p.name.length > 36 ? '…' : ''}</span>
+      <strong>${p.pp === 0 ? '$0' : fmtUSD(p.pp)}</strong>
+    </div>`).join("");
+
+  const lines = [
+    `Charvak & Amirsoy Plan (29–30 Dec · ${groupSize} adults, 4 small bags)`,
+    `Est. total: ~$${Math.round(totalUSD)} per person (excl. Panoramic rooms)`,
+    `Day 1 local driving: ~${day1Drive} min total`,
+    ``,
+    ...picks.map(p => `• ${p.stage}: ${p.name} (${p.pp === 0 ? '$0' : fmtUSD(p.pp) + '/pp'})`),
+    ``,
+    `Tue 09:00 Yusuf confirmed ($80 cash = $${(80/groupSize).toFixed(2)}/pp).`,
+    `Bring crisp USD + UZS cash, warm layers, grip boots & 1 spare pair of dry socks/shoes.`,
+    `Live guide: ` + window.location.href
+  ];
+  document.getElementById("msg-group").textContent = lines.join("\n");
+}
+
+function pickOption(stageId, optId) {
+  selected[stageId] = optId;
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  renderStages();
+  updateSummary();
+}
+
+function setGroup(n) {
+  groupSize = n;
+  document.getElementById("btn-g6").classList.toggle("active", n === 6);
+  document.getElementById("btn-g8").classList.toggle("active", n === 8);
+  renderStages();
+  updateSummary();
+}
+
+function applyPreset(kind) {
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("pre-" + kind).classList.add("active");
+  if (kind === "budget") {
+    selected = { stage1: "s1-yusuf", stage2: "s2-shoestring", stage3: "s3-free-sunset", stage4: "s4-panoramic", stage5: "s5-upper-trunk", stage6: "s6-free-chimgan", stage7: "s7-exit" };
+  } else if (kind === "ski") {
+    selected = { stage1: "s1-yusuf", stage2: "s2-khodjikent-bochka", stage3: "s3-chinorkent", stage4: "s4-panoramic", stage5: "s5-upper-trunk", stage6: "s6-full-ski", stage7: "s7-exit" };
+  } else {
+    selected = { stage1: "s1-yusuf", stage2: "s2-khodjikent-bochka", stage3: "s3-chinorkent", stage4: "s4-panoramic", stage5: "s5-upper-trunk", stage6: "s6-tubing-rink", stage7: "s7-exit" };
+  }
+  renderStages();
+  updateSummary();
+}
+
+function copyText(id, btn) {
+  const txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Copied ✓";
+    setTimeout(() => btn.textContent = old, 1800);
+  });
+}
+
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem("charvak_chk_v1") || "{}");
+  const ul = document.getElementById("checklist");
+  let doneCount = 0;
+  ul.innerHTML = CHECK_ITEMS.map((txt, i) => {
+    const isDone = !!saved[i];
+    if (isDone) doneCount++;
+    return `<li class="${isDone ? 'done' : ''}"><label><input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck(${i}, this.checked)"><span>${txt}</span></label></li>`;
+  }).join("");
+  document.getElementById("chk-count").textContent = `${doneCount} / ${CHECK_ITEMS.length} done`;
+}
+
+function toggleCheck(i, val) {
+  const saved = JSON.parse(localStorage.getItem("charvak_chk_v1") || "{}");
+  saved[i] = val;
+  localStorage.setItem("charvak_chk_v1", JSON.stringify(saved));
+  renderChecklist();
+}
+
+function renderDirectory() {
+  const rows = [
+    ["Jararyk Residential Area 15 (Stop 1)", "41.3373, 69.1800", "Yusuf (confirmed 09:00)", [
+      ["Yandex Maps", "https://yandex.com/maps?whatshere%5Bpoint%5D=69.18000563173018%2C41.33731726038966&whatshere%5Bzoom%5D=16.0&ll=69.18000563173018%2C41.337317260013876&z=16.0", "yandex"],
+    ]],
+    ["Webster University, Navoi St 13 (Stop 2)", "41.3200, 69.2619", "Pickup ~09:20", [
+      ["Yandex Maps", "https://yandex.com/maps/org/vebster_universiteti/33712719989", "yandex"],
+    ]],
+    ["Panoramic Spa Hotel (1 Suyarov St, Chorvoq)", "41.6455, 69.9448", "+998 95 198 97 90 / +998 71 502 20 40", [
+      ["Yandex Maps", "https://yandex.com/maps/?pt=69.94478,41.645498&z=16&l=map", "yandex"], ["Google Maps", "https://www.google.com/maps/search/?api=1&query=41.645498,69.94478", "web"], ["panoramic.uz", "https://panoramic.uz/en-gb/about/", "web"], ["Call", "tel:+998951989790", "call"],
+    ]],
+    ["Chinorkent Resort & Gondola (10:00–22:00)", "41.6232, 69.9340", "+998 95 100 00 88 / 00 99", [
+      ["Yandex Maps", "https://yandex.com/maps/?pt=69.93397,41.62324&z=16&l=map", "yandex"], ["Google Maps", "https://www.google.com/maps/search/?api=1&query=41.62324,69.93397", "web"], ["chinorkent.uz", "https://chinorkent.uz/", "web"], ["Call", "tel:+998951000088", "call"],
+    ]],
+    ["Bochka (The Barrels) & Charvak Dam", "41.6266, 69.9379", "Walk-in / cash preferred", [
+      ["Bochka Yandex", "https://yandex.com/maps/?pt=69.93787,41.62657&z=16&l=map", "yandex"], ["Dam Yandex", "https://yandex.com/maps/?pt=69.968,41.627&z=15&l=map", "yandex"], ["Google Maps", "https://www.google.com/maps/search/?api=1&query=41.62657,69.93787", "web"],
+    ]],
+    ["Khodjikent Petroglyphs & Chinar Trees", "41.5780, 69.9740", "Open air (free)", [
+      ["Yandex Maps", "https://yandex.com/maps/?pt=69.974,41.578&z=15&l=map", "yandex"], ["Google Maps", "https://www.google.com/maps/search/?api=1&query=41.578,69.974", "web"],
+    ]],
+    ["Amirsoy Mountain Resort (Upper MFC & Lifts)", "41.4867, 69.9423", "+998 71 200 22 90", [
+      ["Yandex Maps", "https://yandex.com/maps/?pt=69.94234,41.48671&z=15&l=map", "yandex"], ["tickets.amirsoy.com", "https://tickets.amirsoy.com/", "web"], ["Skipass guide", "https://www.shipownik.uz/en/skipass/", "web"], ["Lockers", "https://www.shipownik.uz/en/place/am-locker/", "web"], ["Snow forecast", "https://www.snowiest.app/amirsoy/snow-forecast", "web"], ["Call", "tel:+998712002290", "call"],
+    ]],
+    ["Chimgan Foothills (Horses, ATVs, Sleds)", "41.5510, 70.0250", "Cash UZS only on-site", [
+      ["Yandex Maps", "https://yandex.com/maps/?pt=70.025,41.551&z=15&l=map", "yandex"], ["Google Maps", "https://www.google.com/maps/search/?api=1&query=41.551,70.025", "web"],
+    ]],
+    ["Charos Resort & Layner Resort (Optional)", "Yusufkhona / Chimgan", "Charos +998 95 193 59 59 · Layner +998 71 207 67 67", [
+      ["charos.uz", "https://charos.uz/", "web"], ["layner.uz", "https://layner.uz/", "web"], ["Call Charos", "tel:+998951935959", "call"], ["Call Layner", "tel:+998712076767", "call"],
+    ]],
+    ["Uzbekistan Emergency & Mountain Rescue", "Nationwide", "112 (Emergency) · 1050 (Rescue)", [
+      ["Call 112", "tel:112", "call"], ["Call 1050", "tel:1050", "call"],
+    ]],
+  ];
+  document.getElementById("dir-tbody").innerHTML = rows.map(r => `
+    <tr>
+      <td><b>${r[0]}</b></td>
+      <td>${r[1]}</td>
+      <td>${r[2]}</td>
+      <td><div class="link-row" style="margin-top:0;">${r[3].map(l => `<a class="btn-link ${l[2]}" href="${l[1]}" ${l[2]==='call'?'':'target="_blank" rel="noopener"'}>${l[0]}${l[2]==='call'?'':' ↗'}</a>`).join("")}</div></td>
+    </tr>`).join("");
+}
+
+renderMap();
+renderStages();
+renderGallery();
+updateSummary();
+renderChecklist();
+renderDirectory();
+</script>
+</body>
+</html>
